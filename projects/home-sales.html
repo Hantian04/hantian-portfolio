@@ -14,8 +14,49 @@
 <body>
   <header class="site-header"><nav class="nav container" aria-label="Main navigation"><a class="brand" href="../index.html">HL<span>.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-links" aria-label="Open navigation menu"><span></span><span></span></button><div class="nav-links" id="primary-links"><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></div></nav></header>
   <main class="detail-main">
-    <section class="detail-hero"><div class="container"><a class="back-link" href="../index.html">← Back to Portfolio</a><p class="eyebrow">Analytics &amp; Business · 2026</p><h1 class="detail-title">College-Town Home Sales Analysis</h1><p class="detail-summary">An exploration of residential home sales in a college-town market.</p></div></section>
-    <section class="detail-content container"><div><h2>Project overview</h2><p>This project examines home sales in a college-town context. This page is a starting point for the full case study and will be expanded with the research question, analysis, and findings.</p><h2>Case study in progress</h2><p>Project details and supporting visuals will be added in a future update.</p><a class="external-project" href="https://hantian04.github.io/campustown-home-sales-site/" target="_blank" rel="noopener noreferrer">Visit the project site ↗</a></div><aside class="detail-sidebar"><h2>Project details</h2><p>Category<br>Analytics &amp; Business</p><p>Year<br>2026</p></aside></section>
+    <section class="detail-hero">
+      <div class="container">
+        <a class="back-link" href="../index.html">← Back to Portfolio</a>
+        <p class="eyebrow">Analytics &amp; Business · 2026</p>
+        <h1 class="detail-title">College-Town Home Sales Analysis</h1>
+        <p class="detail-summary">An interactive exploration of home-sale prices, market activity, and year-over-year campus-area trends.</p>
+        <a class="button button-primary live-site-button" href="https://hantian04.github.io/campustown-home-sales-site/" target="_blank" rel="noopener noreferrer">View Live Interactive Site ↗</a>
+      </div>
+    </section>
+    <section class="detail-content container">
+      <div class="case-study-copy">
+        <section class="case-study-section">
+          <h2>Project Overview</h2>
+          <p>This project turns residential sales into an interactive view of a multi-city college-town housing market. Visitors can explore valid-price sales across 18 cities, filter by location, sale year, bedrooms, price, campus distance, and reported home features, and compare campus-area median prices from 2024 to 2025.</p>
+          <p>The all-location view shown in the project includes 35,371 sales, a median sale price of $410,000, median time on market of 11.0 days, and median price per square foot of $211.92.</p>
+        </section>
+        <section class="case-study-section">
+          <h2>Data &amp; Methodology</h2>
+          <p>The interactive analysis includes sale prices from $10,000 through $5,000,000, inclusive. Filters support focused exploration by location, year, bedroom count, price range, distance from campus, garage, basement, and fireplace. The map places each city marker at its median sales coordinates, with marker size representing sales volume.</p>
+          <p>For the campus-area comparison, sale year is derived from <code>sale_date</code>; median prices use only sales dated 2024 or 2025. The chart and accompanying table compare all 11 university areas, including each year's median and sale count. The distribution view shows how sales are spread across the valid price range.</p>
+        </section>
+        <section class="case-study-section">
+          <h2>Key Findings</h2>
+          <ul class="case-study-list">
+            <li>Across the 11 university areas, the University of Illinois Urbana-Champaign had the largest median-price increase, from $245,000 in 2024 to $263,500 in 2025 (+7.6%).</li>
+            <li>Median prices decreased in two areas: the University of California, Davis, from $900,000 to $885,000 (-1.7%); and the University of North Carolina at Chapel Hill, from $745,000 to $710,500 (-4.6%).</li>
+            <li>The all-location view reports 35,371 sales, a $410,000 median sale price, 11.0 median days on market, and a $211.92 median price per square foot.</li>
+          </ul>
+          <p class="method-note">The year-over-year figures describe observed sales in the displayed data; they are not presented as causal estimates.</p>
+        </section>
+        <section class="case-study-section">
+          <h2>Tools Used</h2>
+          <p>Interactive filter controls, a city-level map (Leaflet with OpenStreetMap attribution), a sale-price distribution chart, and a campus-area comparison chart and table.</p>
+        </section>
+      </div>
+      <aside class="detail-sidebar">
+        <h2>Project details</h2>
+        <p>Category<br>Analytics &amp; Business</p>
+        <p>Focus<br>Residential market analysis</p>
+        <p>Coverage<br>18 cities · 11 university areas</p>
+        <a class="external-project" href="https://hantian04.github.io/campustown-home-sales-site/" target="_blank" rel="noopener noreferrer">View Live Interactive Site ↗</a>
+      </aside>
+    </section>
   </main>
   <footer class="site-footer"><div class="container footer-inner"><span>© 2026 Hantian Luo</span><a href="../index.html#contact">Contact</a></div></footer>
 </body>
