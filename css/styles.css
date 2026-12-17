@@ -100,7 +100,7 @@ h2 { margin-bottom: 0; font-size: 2rem; line-height: 1.2; letter-spacing: -.04em
 .case-study-section h2 { margin-bottom: 12px; }
 .case-study-gallery, .photo-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .case-study-gallery figure, .photo-gallery figure { min-width: 0; margin: 0; }
-.case-study-gallery img, .photo-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; }
+.case-study-gallery img, .photo-gallery img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; object-fit: contain; }
 .case-study-gallery figcaption, .photo-gallery figcaption { margin-top: 9px; color: var(--muted); font-size: .84rem; line-height: 1.5; }
 .photo-gallery-section { padding-bottom: 90px; }
 .photo-gallery { gap: 24px; }
