@@ -115,6 +115,28 @@ h2 { margin-bottom: 0; font-size: 2rem; line-height: 1.2; letter-spacing: -.04em
 .detail-sidebar h2 { font-size: .94rem; }
 .detail-sidebar p { margin-bottom: 0; font-size: .87rem; }
 .external-project { display: inline-block; margin-top: 10px; color: var(--blue); font-weight: 600; text-decoration: none; }
+.workflow-list { display: grid; gap: 12px; }
+.workflow-step { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); }
+.workflow-number { color: var(--blue); font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
+.workflow-step h3, .finding-card h3, .case-callout h3 { margin-bottom: 5px; font-size: .96rem; line-height: 1.4; }
+.workflow-step p, .finding-card p, .case-callout p { margin-bottom: 0; font-size: .9rem; }
+.project-skills { margin-top: 14px; }
+.responsive-table-wrap { overflow: hidden; }
+.responsive-table { table-layout: fixed; }
+.responsive-table th, .responsive-table td { min-width: 0; overflow-wrap: anywhere; }
+.warehouse-table th:first-child { width: 31%; }
+.warehouse-table th:nth-child(2) { width: 22%; }
+.case-callout { margin-top: 18px; padding: 20px; border-left: 3px solid var(--blue); border-radius: 0 6px 6px 0; background: var(--surface); }
+.case-callout .eyebrow { margin-bottom: 7px; font-size: .68rem; }
+.case-callout h3 { margin-bottom: 8px; }
+.finding-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.finding-card { min-width: 0; padding: 17px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); }
+.finding-card p + p { margin-top: 8px; }
+.validation-callout { margin-top: 20px; border-left-color: #9a6b27; }
+.year-checks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+.year-checks span { display: flex; justify-content: space-between; gap: 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); color: var(--muted); font-size: .82rem; }
+.year-checks strong { color: var(--ink); }
+.recommendation { padding: 18px; border: 1px solid #c9d7ec; border-radius: 6px; background: #f4f7fc; color: #334054 !important; font-weight: 500; }
 
 :focus-visible { outline: 3px solid #90b4eb; outline-offset: 3px; }
 
@@ -127,6 +149,7 @@ h2 { margin-bottom: 0; font-size: 2rem; line-height: 1.2; letter-spacing: -.04em
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section-heading { align-items: start; flex-direction: column; gap: 12px; }
   .detail-content { grid-template-columns: 1fr; gap: 25px; }
+  .finding-grid { grid-template-columns: 1fr; }
   .case-study-section + .case-study-section { margin-top: 30px; }
   .detail-hero { padding-block: 54px 38px; }
 }
@@ -156,6 +179,15 @@ h2 { margin-bottom: 0; font-size: 2rem; line-height: 1.2; letter-spacing: -.04em
   .detail-title { font-size: 2.2rem; }
   .detail-summary { font-size: 1rem; }
   .detail-content { padding-block: 34px 60px; }
+  .responsive-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+  .responsive-table, .responsive-table tbody, .responsive-table tr { display: block; width: 100%; }
+  .responsive-table tr { padding: 13px 14px; border-bottom: 1px solid var(--line); }
+  .responsive-table tr:last-child { border-bottom: 0; }
+  .responsive-table th, .responsive-table td { display: block; width: 100% !important; padding: 5px 0; border: 0; }
+  .responsive-table tbody th { padding-top: 0; }
+  .responsive-table td { display: grid; grid-template-columns: minmax(90px, .7fr) minmax(0, 1.3fr); gap: 10px; }
+  .responsive-table td::before { content: attr(data-label); color: #657184; font-size: .78rem; font-weight: 600; }
+  .year-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,14 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Orlando tourism multi-source SQL database project for BADM 554.">
-  <title>Orlando Tourism SQL Database | Hantian Luo</title>
+  <meta name="description" content="A BADM 554 multi-source DuckDB analysis of monthly weather and Orlando expressway traffic, airport activity, and public transit.">
+  <title>Orlando Weather &amp; Transportation Analysis | Hantian Luo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/styles.css"><script src="../js/main.js" defer></script>
 </head>
 <body>
   <header class="site-header"><nav class="nav container" aria-label="Main navigation"><a class="brand" href="../index.html">HL<span>.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-links" aria-label="Open navigation menu"><span></span><span></span></button><div class="nav-links" id="primary-links"><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></div></nav></header>
-  <main class="detail-main"><section class="detail-hero"><div class="container"><a class="back-link" href="../index.html">← Back to Portfolio</a><p class="eyebrow">Analytics &amp; Business · SQL</p><h1 class="detail-title">Orlando Tourism Multi-Source SQL Database</h1><p class="detail-summary">A multi-source tourism database project for BADM 554.</p></div></section><section class="detail-content container"><div><h2>Project overview</h2><p>This project brings together tourism-related sources in a SQL database. The case study will be expanded with source details, database design, and example analyses.</p><h2>Case study in progress</h2><p>Additional project information will be added in a future update.</p></div><aside class="detail-sidebar"><h2>Project details</h2><p>Category<br>Analytics &amp; Business</p><p>Course<br>BADM 554</p></aside></section></main>
+  <main class="detail-main">
+    <section class="detail-hero"><div class="container">
+      <a class="back-link" href="../index.html">← Back to Portfolio</a>
+      <p class="eyebrow">Analytics &amp; Business · BADM 554 · Section AN1</p>
+      <h1 class="detail-title">Orlando Weather &amp; Transportation Analysis</h1>
+      <p class="detail-summary">A multi-source DuckDB warehouse and statistical analysis for a MetroPlan Orlando transportation planner.</p>
+    </div></section>
+    <section class="detail-content container">
+      <div class="case-study-copy">
+        <section class="case-study-section">
+          <h2>Business Context &amp; Stakeholder Question</h2>
+          <p>A transportation planner at MetroPlan Orlando needs to understand whether weather should influence transportation planning across the Orlando metro. The analysis asks: <strong>How does monthly weather affect expressway traffic, airport activity, and public transit in Orlando?</strong></p>
+          <p>We compared six monthly weather measures—rainfall, rain hours, rain days, mean temperature, maximum temperature, and wind—against activity in each of the three transportation sectors.</p>
+        </section>
+        <section class="case-study-section">
+          <h2>Multi-Source DuckDB Warehouse Architecture</h2>
+          <p>The warehouse combines four sources at a consistent monthly grain: one row in the fact table represents one calendar month in the Orlando metro.</p>
+          <div class="table-wrap responsive-table-wrap">
+            <table class="framework-table responsive-table warehouse-table">
+              <thead><tr><th scope="col">Table</th><th scope="col">Rows × columns</th><th scope="col">Role / coverage</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">orlando_monthly_fact</th><td data-label="Rows × columns">48 × 36</td><td data-label="Role / coverage">Monthly fact table · 2022–2025</td></tr>
+                <tr><th scope="row">dim_month</th><td data-label="Rows × columns">48 rows</td><td data-label="Role / coverage">Shared month dimension</td></tr>
+                <tr><th scope="row">dim_weather_condition</th><td data-label="Rows × columns">48 rows</td><td data-label="Role / coverage">Monthly weather-condition bands</td></tr>
+                <tr><th scope="row">dim_airport</th><td data-label="Rows × columns">1 row</td><td data-label="Role / coverage">Airport dimension · MCO</td></tr>
+                <tr><th scope="row">ref_seasonal_baseline</th><td data-label="Rows × columns">48 rows</td><td data-label="Role / coverage">Seasonal reference baseline</td></tr>
+                <tr><th scope="row">ref_transit_mode</th><td data-label="Rows × columns">5 rows</td><td data-label="Role / coverage">Transit-mode reference; no foreign key into the fact</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="case-callout">
+            <h3>Schema reconciliation &amp; analysis coverage</h3>
+            <p>Four sources used different names for the same seasonal factor. The merge standardized the seasonal-factor column names; all four factors were recomputed from their raw columns across 48 rows each (192 values), with a maximum difference of 0.0000. Three hurricane toll-suspension months were excluded, leaving 45 months for analysis.</p>
+          </div>
+        </section>
+        <section class="case-study-section">
+          <h2>Key Analytical Findings &amp; Validation</h2>
+          <p>With season and year removed from both sides, the analysis covered <strong>n = 45</strong> months. The pre-set statistical threshold was <strong>r = 0.29</strong>. Across 18 comparisons (six weather measures × three sectors), only two cleared the threshold; the monthly results do not support broad weather-driven transportation changes.</p>
+          <div class="finding-grid">
+            <article class="finding-card"><h3>Expressway</h3><p>No clear monthly weather relationship. The strongest observed correlation was wind at <strong>−0.20</strong>.</p></article>
+            <article class="finding-card"><h3>Public transit</h3><p>No clear monthly weather relationship: rain days <strong>−0.23</strong> and rainfall <strong>−0.00</strong>.</p></article>
+            <article class="finding-card"><h3>Airport activity</h3><p>Rainfall was <strong>+0.35</strong> and maximum temperature <strong>−0.31</strong>. Rainfall’s partial correlation, holding temperature fixed, was <strong>r = 0.29</strong> (<strong>R² = 0.121</strong>).</p><p class="method-note">Flag for daily-level follow-up; not a basis for monthly plan changes.</p></article>
+          </div>
+          <div class="case-callout validation-callout">
+            <p class="eyebrow">Validation highlight · a misleading result caught</p>
+            <h3>Season-only adjustment produced a false transit signal</h3>
+            <p>Removing season but leaving year in produced a transit correlation of <strong>−0.39</strong>—a result that initially appeared reportable. It did not hold within individual years:</p>
+            <div class="year-checks" aria-label="Transit correlation by year"><span>2022 <strong>+0.35</strong></span><span>2023 <strong>−0.41</strong></span><span>2024 <strong>+0.27</strong></span><span>2025 <strong>−0.36</strong></span></div>
+            <p>The sign flips year to year. Removing both season and year trend eliminated the artifact: the adjusted correlations were <strong>0.05</strong> for expressway and <strong>−0.00</strong> for transit. The check changed the conclusion from an apparent weather effect to no clear monthly signal.</p>
+          </div>
+        </section>
+        <section class="case-study-section">
+          <h2>Stakeholder Recommendation</h2>
+          <p class="recommendation">Plan capacity around seasonality and year-over-year trends rather than monthly weather. Treat the airport rainfall result as a signal for daily-level follow-up, not as a reason to change monthly plans.</p>
+        </section>
+        <section class="case-study-section">
+          <h2>Team &amp; Credits</h2>
+          <p>BADM 554 · Section AN1 · Team 05</p>
+          <p>Siyu Wang · Yuki Tan · Yiheng Gu · Hantian Luo</p>
+          <p class="method-note">AI attribution: Claude Code explored the warehouse, proposed removing season and year, and drafted the slides. The team verified the numbers and rejected its first conclusion.</p>
+        </section>
+      </div>
+      <aside class="detail-sidebar">
+        <h2>Project details</h2>
+        <p>Course<br>BADM 554</p>
+        <p>Team<br>Section AN1 · Team 05</p>
+        <p>Stakeholder<br>Transportation planner, MetroPlan Orlando</p>
+        <p>Warehouse<br>DuckDB · four sources</p>
+        <p>Analysis window<br>45 months · 2022–2025</p>
+        <p>Focus<br>Weather, expressway, airport &amp; transit</p>
+      </aside>
+    </section>
+  </main>
   <footer class="site-footer"><div class="container footer-inner"><span>© 2026 Hantian Luo</span><a href="../index.html#contact">Contact</a></div></footer>
 </body>
 </html>
