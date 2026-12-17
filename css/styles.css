@@ -98,6 +98,12 @@ h2 { margin-bottom: 0; font-size: 2rem; line-height: 1.2; letter-spacing: -.04em
 .detail-content p { color: #566275; }
 .case-study-section + .case-study-section { margin-top: 38px; }
 .case-study-section h2 { margin-bottom: 12px; }
+.case-study-gallery, .photo-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.case-study-gallery figure, .photo-gallery figure { min-width: 0; margin: 0; }
+.case-study-gallery img, .photo-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 6px; object-fit: cover; }
+.case-study-gallery figcaption, .photo-gallery figcaption { margin-top: 9px; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+.photo-gallery-section { padding-bottom: 90px; }
+.photo-gallery { gap: 24px; }
 .case-study-list { padding-left: 1.2rem; color: #566275; }
 .case-study-list li + li { margin-top: 10px; }
 .method-note { font-size: .88rem; }
@@ -150,6 +156,7 @@ h2 { margin-bottom: 0; font-size: 2rem; line-height: 1.2; letter-spacing: -.04em
   .section-heading { align-items: start; flex-direction: column; gap: 12px; }
   .detail-content { grid-template-columns: 1fr; gap: 25px; }
   .finding-grid { grid-template-columns: 1fr; }
+  .case-study-gallery, .photo-gallery { gap: 16px; }
   .case-study-section + .case-study-section { margin-top: 30px; }
   .detail-hero { padding-block: 54px 38px; }
 }
@@ -179,6 +186,8 @@ h2 { margin-bottom: 0; font-size: 2rem; line-height: 1.2; letter-spacing: -.04em
   .detail-title { font-size: 2.2rem; }
   .detail-summary { font-size: 1rem; }
   .detail-content { padding-block: 34px 60px; }
+  .case-study-gallery, .photo-gallery { grid-template-columns: 1fr; }
+  .photo-gallery-section { padding-bottom: 60px; }
   .responsive-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
   .responsive-table, .responsive-table tbody, .responsive-table tr { display: block; width: 100%; }
   .responsive-table tr { padding: 13px 14px; border-bottom: 1px solid var(--line); }
