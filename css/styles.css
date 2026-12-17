@@ -96,6 +96,21 @@ h2 { margin-bottom: 0; font-size: 2rem; line-height: 1.2; letter-spacing: -.04em
 .detail-content { display: grid; grid-template-columns: minmax(0, 2fr) minmax(210px, 1fr); gap: 64px; padding-block: 52px 90px; }
 .detail-content h2 { margin-bottom: 12px; font-size: 1.2rem; }
 .detail-content p { color: #566275; }
+.case-study-section + .case-study-section { margin-top: 38px; }
+.case-study-section h2 { margin-bottom: 12px; }
+.case-study-list { padding-left: 1.2rem; color: #566275; }
+.case-study-list li + li { margin-top: 10px; }
+.method-note { font-size: .88rem; }
+.live-site-button { margin-top: 26px; }
+.sidebar-subheading { margin-top: 24px; }
+.case-study-copy { min-width: 0; }
+.table-wrap { width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+.framework-table { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.55; }
+.framework-table th, .framework-table td { min-width: 145px; padding: 13px 15px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.framework-table thead th { background: var(--surface); color: #334054; font-weight: 600; }
+.framework-table tbody th { color: #334054; font-weight: 600; }
+.framework-table tbody td { color: #566275; }
+.framework-table tr:last-child th, .framework-table tr:last-child td { border-bottom: 0; }
 .detail-sidebar { align-self: start; padding: 21px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
 .detail-sidebar h2 { font-size: .94rem; }
 .detail-sidebar p { margin-bottom: 0; font-size: .87rem; }
@@ -112,6 +127,7 @@ h2 { margin-bottom: 0; font-size: 2rem; line-height: 1.2; letter-spacing: -.04em
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section-heading { align-items: start; flex-direction: column; gap: 12px; }
   .detail-content { grid-template-columns: 1fr; gap: 25px; }
+  .case-study-section + .case-study-section { margin-top: 30px; }
   .detail-hero { padding-block: 54px 38px; }
 }
 
